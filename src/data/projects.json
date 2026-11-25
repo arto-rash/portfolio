@@ -67,6 +67,44 @@
     "featured": true
   },
   {
+    "slug": "ch4nges",
+    "title": "CH4NGES",
+    "tagline": "Finding forgotten oil wells on old maps.",
+    "role": "full-stack",
+    "status": "live",
+    "description": "Reads well symbols on old USGS maps and checks each against today's registries to find oil and gas wells no one has on record – 1,006 so far – then ranks them by risk and tracks each until it's sealed.",
+    "longDescription": "Old oil and gas wells that no registry lists keep leaking methane, and nobody plugs a well they don't know exists. CH4NGES finds them on historical maps. A Python detector (an ink mask, a ring template, shape checks and a gradient-boosted classifier) reads every well symbol on USGS 1:24,000 sheets from 1943–1972 and checks it against today's state registries. Across 37 sheets in 8 US oil regions it read 13,497 symbols: 90% sit next to a registered well, against 1–46% for random points, so it reads the maps right. The rest – 1,006 wells off the record, each checked by eye – become leads, with a 0–100 risk score from detector confidence and the distance to registered wells, buildings and water. A field engineer then measures the leak with a chamber test, and a low-cost ESP32 sensor the team is prototyping watches the well until it's sealed. A world layer maps 4.6 million registered wells in 78 countries, including Azerbaijan's Absheron Peninsula. Built with team CHINAR for the Global Sustainability Challenge 2026–27; I built the software end to end: the detection pipeline, a Laravel API and a Next.js + MapLibre app.",
+    "stack": [
+      "Python",
+      "OpenCV",
+      "scikit-learn",
+      "Laravel",
+      "Next.js",
+      "MapLibre",
+      "PMTiles"
+    ],
+    "url": "https://ch4nges.com/",
+    "links": [
+      {
+        "label": "Live",
+        "url": "https://ch4nges.com/"
+      }
+    ],
+    "image": "",
+    "screenshots": [
+      "/work/ch4nges/home.jpg",
+      "/work/ch4nges/map.jpg",
+      "/work/ch4nges/dossier.jpg",
+      "/work/ch4nges/field.jpg",
+      "/work/ch4nges/world.jpg"
+    ],
+    "accent": "#a9660f",
+    "tier": "flagship",
+    "period": "2026",
+    "stamp": "GSC 2026–27",
+    "featured": true
+  },
+  {
     "slug": "fermachi",
     "title": "Fermachi",
     "tagline": "Azerbaijan's marketplace for farm machinery, services & produce.",
