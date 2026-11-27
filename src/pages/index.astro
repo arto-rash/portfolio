@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import Entry from "../components/Entry.astro";
 import profile from "../data/profile.json";
 import projects from "../data/projects.json";
+import site from "../data/site.json";
 
 const flagships = projects.filter((p) => p.tier === "flagship");
 const shipped = projects.filter((p) => p.tier === "shipped");
@@ -137,6 +138,11 @@ const socials = [
               </a>
             </li>
           ))}
+          <li>
+            <a href={site.cv} download="Artoghrul_Rashid_CV.pdf" class="link-arrow hover:text-accent transition-colors">
+              <span>cv (pdf)</span><span class="arrow">↓</span>
+            </a>
+          </li>
           <li>
             <a href={`tel:${profile.social.phone.replace(/[^+\d]/g, "")}`} class="hover:text-accent transition-colors">{profile.social.phone}</a>
           </li>

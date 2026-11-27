@@ -1,13 +1,17 @@
 ---
+import site from "../data/site.json";
+
 interface Props {
   showHome?: boolean;
 }
 const { showHome = false } = Astro.props;
-const links = [
+// `wide` links only show from the sm breakpoint up; the phone header has no room for them
+const links: { label: string; href: string; wide?: boolean; download?: boolean }[] = [
   { label: "work", href: showHome ? "/#work" : "#work" },
   { label: "notes", href: "/blog" },
   { label: "about", href: "/about" },
-  { label: "contact", href: showHome ? "/#contact" : "#contact" },
+  { label: "contact", href: showHome ? "/#contact" : "#contact", wide: true },
+  { label: "cv", href: site.cv, wide: true, download: true },
 ];
 ---
 
@@ -17,8 +21,12 @@ const links = [
       logbook <span class="text-ink-faint">· a. rashid</span>
     </a>
     <nav class="flex items-center gap-4 sm:gap-7 font-display text-[17px] normal-case tracking-normal text-ink-soft">
-      {links.map((l, i) => (
-        <a href={l.href} class:list={["nav-link hover:text-accent transition-colors", i === 3 && "hidden sm:inline"]}>{l.label}</a>
+      {links.map((l) => (
+        <a
+          href={l.href}
+          download={l.download ? "Artoghrul_Rashid_CV.pdf" : undefined}
+          class:list={["nav-link hover:text-accent transition-colors", l.wide && "hidden sm:inline"]}
+        >{l.label}</a>
       ))}
     </nav>
     <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Blueprint mode" data-theme-switch>

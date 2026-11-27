@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import profile from "../data/profile.json";
 import achievements from "../data/achievements.json";
 import music from "../data/music.json";
+import site from "../data/site.json";
 
 function fmt(v: string) {
   if (!v) return "";
@@ -27,6 +28,10 @@ const range = (s: string, e: string, current: boolean) =>
         <p class="mt-6 text-[16px] md:text-[17px] leading-[1.7] text-ink-soft max-w-[54ch]" data-reveal style="--reveal-delay:80ms">
           {profile.intro}
         </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4" data-reveal style="--reveal-delay:140ms">
+          <a href={site.cv} download="Artoghrul_Rashid_CV.pdf" class="btn btn-primary">Download CV ↓</a>
+          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">pdf · 2 pages</span>
+        </div>
       </section>
 
       {/* Experience */}
